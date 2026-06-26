@@ -45,14 +45,22 @@
           <el-icon><Reading /></el-icon>
           <span>市场资讯</span>
         </el-menu-item>
+        <el-menu-item index="/news/education">
+          <el-icon><Notebook /></el-icon>
+          <span>投资者教育</span>
+        </el-menu-item>
         <el-menu-item index="/dashboard">
           <el-icon><DataAnalysis /></el-icon>
           <span>数据看板</span>
         </el-menu-item>
-        <el-menu-item v-if="userStore.role === 'admin'" index="/admin">
-          <el-icon><Setting /></el-icon>
-          <span>后台管理</span>
-        </el-menu-item>
+        <el-sub-menu v-if="userStore.role === 'admin'" index="admin-group">
+          <template #title>
+            <el-icon><Setting /></el-icon>
+            <span>后台管理</span>
+          </template>
+          <el-menu-item index="/admin">产品管理</el-menu-item>
+          <el-menu-item index="/admin/news">资讯管理</el-menu-item>
+        </el-sub-menu>
       </el-menu>
     </el-aside>
 

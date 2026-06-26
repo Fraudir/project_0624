@@ -43,10 +43,28 @@ const routes = [
         meta: { title: '基金超市' }
       },
       {
+        path: 'funds/compare',
+        name: 'FundCompare',
+        component: () => import('@/views/products/ProductCompare.vue'),
+        meta: { title: '基金对比' }
+      },
+      {
+        path: 'funds/:id',
+        name: 'FundDetail',
+        component: () => import('@/views/products/FundDetail.vue'),
+        meta: { title: '基金详情' }
+      },
+      {
         path: 'products',
         name: 'ProductList',
         component: () => import('@/views/products/ProductList.vue'),
         meta: { title: '理财产品' }
+      },
+      {
+        path: 'products/:id',
+        name: 'ProductDetail',
+        component: () => import('@/views/products/ProductDetail.vue'),
+        meta: { title: '产品详情' }
       },
       {
         path: 'portfolio',
@@ -67,6 +85,18 @@ const routes = [
         meta: { title: '市场资讯' }
       },
       {
+        path: 'news/education',
+        name: 'Education',
+        component: () => import('@/views/news/Education.vue'),
+        meta: { title: '投资者教育' }
+      },
+      {
+        path: 'news/:id',
+        name: 'ArticleDetail',
+        component: () => import('@/views/news/ArticleDetail.vue'),
+        meta: { title: '文章详情' }
+      },
+      {
         path: 'dashboard',
         name: 'Dashboard',
         component: () => import('@/views/dashboard/Dashboard.vue'),
@@ -77,6 +107,12 @@ const routes = [
         name: 'Admin',
         component: () => import('@/views/admin/ProductManage.vue'),
         meta: { title: '后台管理', requiresAuth: true, requiresAdmin: true }
+      },
+      {
+        path: 'admin/news',
+        name: 'AdminNews',
+        component: () => import('@/views/admin/NewsManage.vue'),
+        meta: { title: '资讯管理', requiresAuth: true, requiresAdmin: true }
       },
     ]
   },
